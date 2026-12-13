@@ -12,6 +12,9 @@ const firebaseConfig = {
 const $ = (id) => document.getElementById(id);
 const authView = $("auth-view"), appView = $("app-view"), authForm = $("auth-form");
 let auth, user, workspaces = [], activeWorkspace = null, tasks = [], creatingAccount = false;
+const clock = $("live-clock");
+const tickClock = () => { if (clock) clock.textContent = new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()); };
+tickClock(); setInterval(tickClock, 30000);
 const toast = (message) => { $("toast").textContent = message; $("toast").classList.add("show"); setTimeout(() => $("toast").classList.remove("show"), 2600); };
 const configReady = !firebaseConfig.apiKey.startsWith("YOUR_");
 if (configReady) {
