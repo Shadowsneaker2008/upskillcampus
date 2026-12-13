@@ -117,3 +117,16 @@ $("task-form").addEventListener("submit", async (event) => {
   } catch (e) { toast(e.message); }
 });
 function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+/* NEXUS // command palette, search and invite flow */
+const joinDialog=$("join-dialog"),commandDialog=$("command-dialog"),searchInput=$("task-search");
+$("join-workspace").addEventListener("click",()=>joinDialog.showModal());
+$("close-join").addEventListener("click",()=>joinDialog.close());
+$("join-form").addEventListener("submit",async event=>{event.preventDefault();const inviteCode=$("invite-code").value.trim().toUpperCase();try{const data=await api("/workspaces/join",{method:"POST",body:JSON.stringify({inviteCode})});if(!workspaces.some(w=>w.id===data.workspace.id))workspaces.push(data.workspace);activeWorkspace=data.workspace;renderWorkspaceOptions();$("workspace-select").value=activeWorkspace.id;joinDialog.close();$("join-form").reset();await loadTasks();toast("Welcome to "+data.workspace.name+".");}catch(e){toast(e.message);}});
+function filterTasks(query){const q=query.trim().toLowerCase();document.querySelectorAll(".task-card").forEach(card=>{const match=!q||card.textContent.toLowerCase().includes(q);card.classList.toggle("search-hidden",!match);card.classList.toggle("search-match",!!q&&match);});document.querySelectorAll(".task-list").forEach(list=>{const visible=[...list.querySelectorAll(".task-card")].filter(card=>!card.classList.contains("search-hidden"));let empty=list.querySelector(".search-empty");if(q&&!visible.length){if(!empty){empty=document.createElement("div");empty.className="empty search-empty";empty.textContent="No matching tasks.";list.append(empty);}}else empty?.remove();});}
+searchInput.addEventListener("input",()=>filterTasks(searchInput.value));
+const openCommands=()=>{commandDialog.showModal();$("command-input").value="";filterCommands("");$("command-input").focus();};
+function filterCommands(q){document.querySelectorAll("[data-command]").forEach(btn=>btn.hidden=!btn.textContent.toLowerCase().includes(q.toLowerCase()));}
+$("command-input").addEventListener("input",e=>filterCommands(e.target.value));
+$("command-list").addEventListener("click",e=>{const btn=e.target.closest("[data-command]");if(!btn)return;const command=btn.dataset.command;commandDialog.close();if(command==="new-task")$("add-task").click();if(command==="new-workspace")$("new-workspace").click();if(command==="join")joinDialog.showModal();if(command==="search"){searchInput.focus();searchInput.scrollIntoView({behavior:"smooth",block:"center"});}});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();if(!appView.classList.contains("hidden"))openCommands();}if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!appView.classList.contains("hidden")){e.preventDefault();searchInput.focus();}if(e.key==="Escape"){if(commandDialog.open)commandDialog.close();if(joinDialog.open)joinDialog.close();}});
