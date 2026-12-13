@@ -130,3 +130,12 @@ function filterCommands(q){document.querySelectorAll("[data-command]").forEach(b
 $("command-input").addEventListener("input",e=>filterCommands(e.target.value));
 $("command-list").addEventListener("click",e=>{const btn=e.target.closest("[data-command]");if(!btn)return;const command=btn.dataset.command;commandDialog.close();if(command==="new-task")$("add-task").click();if(command==="new-workspace")$("new-workspace").click();if(command==="join")joinDialog.showModal();if(command==="search"){searchInput.focus();searchInput.scrollIntoView({behavior:"smooth",block:"center"});}});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();if(!appView.classList.contains("hidden"))openCommands();}if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!appView.classList.contains("hidden")){e.preventDefault();searchInput.focus();}if(e.key==="Escape"){if(commandDialog.open)commandDialog.close();if(joinDialog.open)joinDialog.close();}});
+
+/* NEXUS // cinematic intro lifecycle */
+const cinematicIntro=$("cinematic-intro");
+if(cinematicIntro){
+  const finishIntro=()=>{cinematicIntro.classList.add("is-skipping");cinematicIntro.addEventListener("animationend",()=>cinematicIntro.remove(),{once:true});};
+  $("intro-skip").addEventListener("click",finishIntro);
+  cinematicIntro.addEventListener("animationend",event=>{if(event.animationName==="introCurtain")cinematicIntro.remove();});
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)finishIntro();
+}
