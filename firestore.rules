@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All application reads and writes go through the authenticated Express API.
+    // The Admin SDK on the server bypasses these client rules.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
