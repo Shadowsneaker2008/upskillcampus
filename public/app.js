@@ -2,10 +2,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebas
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_WEB_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "YOUR_FIREBASE_WEB_APP_ID"
+  apiKey: "AIzaSyCh_FYSzNXoE-NyOa-dlvpuS0240efb1hI",
+  authDomain: "nexus-team-workspace.firebaseapp.com",
+  projectId: "nexus-team-workspace",
+  storageBucket: "nexus-team-workspace.firebasestorage.app",
+  messagingSenderId: "149622092071",
+  appId: "1:149622092071:web:ee0295b75e6d72cf9a3902"
 };
 const $ = (id) => document.getElementById(id);
 const authView = $("auth-view"), appView = $("app-view"), authForm = $("auth-form");
