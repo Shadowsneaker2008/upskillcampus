@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b12"><meta name="description" content="NEXUS — one space for your team's work.">
+  <title>NEXUS — Team Workspace</title><link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="#"><span class="brand-mark">N</span><span>NEXUS<span class="brand-dot">.</span></span></a><span class="top-label">TEAM WORKSPACE / 01</span><button id="signout" class="quiet hidden">Sign out ↗</button></header>
+    <section id="auth-view" class="auth-layout">
+      <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> YOUR TEAM, IN SYNC</div><h1>Make space<br>for <span>momentum.</span></h1><p>One focused place to bring your people, projects and next big ideas together.</p><div class="hero-foot"><span>01 / PLAN</span><i></i><span>02 / BUILD</span><i></i><span>03 / SHIP</span></div></div>
+      <div class="panel auth-panel"><div class="panel-kicker">WELCOME TO NEXUS</div><h2 id="auth-title">Sign in to your space.</h2><p class="muted" id="auth-subtitle">Pick up where your team left off.</p>
+        <form id="auth-form"><label>Email address<input id="email" type="email" placeholder="you@company.com" required autocomplete="email"></label><label>Password<input id="password" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="current-password"></label><button class="primary full" id="auth-submit">Continue <span>↗</span></button></form>
+        <p class="switch-line"><span id="switch-copy">New to NEXUS?</span> <button id="auth-switch" class="text-button">Create account</button></p><p class="fine-print">Secure sign-in powered by Firebase Authentication.</p>
+      </div>
+    </section>
+    <section id="app-view" class="hidden">
+      <div class="workspace-head"><div><div class="eyebrow"><span class="pulse"></span> YOUR COMMAND CENTRE</div><h1 id="workspace-title">Your workspace.</h1><p class="muted">A clearer view of what your team is moving forward.</p></div><button id="new-workspace" class="primary">＋ New workspace</button></div>
+      <div class="workspace-tools"><select id="workspace-select" aria-label="Choose workspace"></select><button id="invite-copy" class="secondary">Copy invite code</button></div>
+      <div class="stats"><article class="stat"><span>ALL TASKS</span><strong id="stat-total">0</strong></article><article class="stat"><span>IN PROGRESS</span><strong id="stat-progress">0</strong></article><article class="stat"><span>COMPLETED</span><strong id="stat-done">0</strong></article></div>
+      <div class="board-head"><div><h2>Project board</h2><p class="muted">Keep the next move visible.</p></div><button id="add-task" class="primary">＋ Add task</button></div>
+      <div class="board" id="board"><div class="column"><div class="column-title">TO DO <span id="count-todo">0</span></div><div class="task-list" id="list-todo"></div></div><div class="column"><div class="column-title">IN PROGRESS <span id="count-progress">0</span></div><div class="task-list" id="list-progress"></div></div><div class="column"><div class="column-title">DONE <span id="count-done">0</span></div><div class="task-list" id="list-done"></div></div></div>
+    </section>
+    <footer><span>© 2026 NEXUS WORKSPACE</span><span>BUILT FOR THE WORK THAT MATTERS.</span></footer>
+  </main>
+  <dialog id="task-dialog"><form id="task-form" method="dialog"><div class="dialog-head"><div><div class="panel-kicker">NEW ITEM</div><h2>Add a task</h2></div><button type="button" id="close-dialog" class="quiet">✕</button></div><label>Task title<input id="task-title" required maxlength="120" placeholder="What needs to happen?"></label><label>Description<textarea id="task-description" rows="3" maxlength="500" placeholder="Add a little context…"></textarea></label><div class="form-row"><label>Priority<select id="task-priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></label><label>Status<select id="task-status"><option value="todo">To do</option><option value="progress">In progress</option><option value="done">Done</option></select></label></div><button class="primary full" type="submit">Create task ↗</button></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body></html>
