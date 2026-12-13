@@ -15,6 +15,14 @@ let auth, user, workspaces = [], activeWorkspace = null, tasks = [], creatingAcc
 const clock = $("live-clock");
 const tickClock = () => { if (clock) clock.textContent = new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()); };
 tickClock(); setInterval(tickClock, 30000);
+const cosmos = $("nexus-cosmos");
+if (cosmos && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const ctx = cosmos.getContext("2d"); let width=0,height=0,dpr=1,stars=[];
+  const resizeCosmos=()=>{dpr=Math.min(window.devicePixelRatio||1,2);width=window.innerWidth;height=window.innerHeight;cosmos.width=width*dpr;cosmos.height=height*dpr;cosmos.style.width=width+"px";cosmos.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(105,Math.floor(width*height/14500))},()=>({x:Math.random()*width,y:Math.random()*height,r:Math.random()*1.25+.25,a:Math.random()*.55+.12,s:Math.random()*.22+.04,p:Math.random()*Math.PI*2}));};
+  resizeCosmos();window.addEventListener("resize",resizeCosmos,{passive:true});
+  let frame=0;const drawCosmos=()=>{ctx.clearRect(0,0,width,height);for(const s of stars){s.p+=.012; s.y-=s.s;if(s.y< -3){s.y=height+3;s.x=Math.random()*width;}const alpha=s.a*(.65+.35*Math.sin(s.p));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle="rgba(190,197,255,"+alpha+")";ctx.fill();}frame=requestAnimationFrame(drawCosmos);};drawCosmos();
+}
+window.addEventListener("pointermove",e=>{document.documentElement.style.setProperty("--spot-x",e.clientX+"px");document.documentElement.style.setProperty("--spot-y",e.clientY+"px");},{passive:true});
 const toast = (message) => { $("toast").textContent = message; $("toast").classList.add("show"); setTimeout(() => $("toast").classList.remove("show"), 2600); };
 const configReady = !firebaseConfig.apiKey.startsWith("YOUR_");
 if (configReady) {
