@@ -58,3 +58,13 @@ README.md
 2. Create a feature branch for your assigned work.
 3. Commit small, descriptive changes.
 4. Open a pull request and review before merging.
+
+
+
+
+## Team Contributions
+
+### Sai
+- Reviewed the project structure and frontend implementation.
+- Assisted with project documentation and code organisation.
+- Participated in reviewing the project workflow and GitHub collaboration.
