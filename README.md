@@ -68,3 +68,10 @@ README.md
 - Reviewed the project structure and frontend implementation.
 - Assisted with project documentation and code organisation.
 - Participated in reviewing the project workflow and GitHub collaboration.
+
+
+
+### Manvith Raj
+- Reviewed the project documentation and structure.
+- Helped verify the project setup instructions.
+- Contributed suggestions for improving project documentation.
