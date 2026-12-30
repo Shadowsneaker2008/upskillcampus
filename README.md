@@ -75,3 +75,25 @@ README.md
 - Reviewed the project documentation and structure.
 - Helped verify the project setup instructions.
 - Contributed suggestions for improving project documentation.
+
+
+
+
+
+## Project Setup Guide
+
+### Prerequisites
+- Node.js
+- npm
+- Git
+- A code editor such as Visual Studio Code
+
+### Running the Project
+1. Clone the repository.
+2. Open the project folder in VS Code.
+3. Install the required dependencies using npm.
+4. Run the development command specified in package.json.
+5. Open the local URL displayed in the terminal.
+
+### Version Control
+The project uses Git and GitHub for source-code management and team collaboration.
