@@ -58,3 +58,11 @@ README.md
 2. Create a feature branch for your assigned work.
 3. Commit small, descriptive changes.
 4. Open a pull request and review before merging.
+## Troubleshooting
+
+If the server reports that `FIREBASE_SERVICE_ACCOUNT` is missing:
+
+1. Copy `.env.example` to `.env`.
+2. Configure the required Firebase environment variables.
+3. Ensure the service account JSON is valid and kept private.
+4. Restart the server after updating the environment.
